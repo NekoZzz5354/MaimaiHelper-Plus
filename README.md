@@ -106,7 +106,7 @@ maimaihelper-android/
 
 ## 说明
 
-- 本仓库目前只上传应用源码，**尚未发布 Release 与 APK**；构建产物请按上面的步骤自行生成。
+- 应用安装包发布在 [GitHub Releases](https://github.com/NekoZzz5354/MaimaiHelper-Plus/releases)；也可以按上面的步骤自行构建。
 - 应用内「检查更新」只提示新版本并跳转仓库，不会自动下载安装 APK。
 - 版本号以根目录 `VERSION` 文件为准；更新内容记录在 [CHANGELOG-Android.md](CHANGELOG-Android.md)。
 - 原生项目：[SomeUtils/MaimaiHelper](https://github.com/SomeUtils/MaimaiHelper)。
