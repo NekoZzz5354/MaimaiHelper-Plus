@@ -25,7 +25,8 @@ $PY = (Get-Command python -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $PY) { throw 'Python 3 not found in PATH' }
 
 # ---------------- version ----------------
-$verLine = (Get-Content -Raw (Join-Path $PROJ 'VERSION')).Trim()
+# VERSION 首行为「版本号 versionCode」，其余行为更新摘要
+$verLine = ((Get-Content -Encoding UTF8 (Join-Path $PROJ 'VERSION')) | Select-Object -First 1).Trim()
 $parts = $verLine -split '\s+'
 $VER = $parts[0]
 $CODE = $parts[1]

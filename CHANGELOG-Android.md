@@ -7,17 +7,12 @@ MaimaiHelper Plus（`vip.cdms.maimaihelper`）· Material 3 + Miuix 单包。原
 | 安装包 | `maimaihelper-plus-<版本>-md3.apk`（覆盖安装需同包名、同签名、versionCode 递增） |
 | 源码包 | `source-maimaihelper-plus-<版本>.zip` |
 | 归档 | WebDAV `android/archive/<版本>/`，当前版本在 `android/latest/` |
-| 版本线 | 与鸿蒙、服务端各自独立；本文件只记安卓 |
-
-鸿蒙见 [CHANGELOG-HarmonyOS.md](CHANGELOG-HarmonyOS.md)，服务端见 [CHANGELOG-Server.md](CHANGELOG-Server.md)。
 
 ## 版本总览
 
 | 版本 | versionCode | 主题 |
 | --- | --- | --- |
-| 3.0.2 | 48 | 底部导航新增「查歌」页（曲库搜索 + 截图识曲 + 歌曲详情）；换肤状态保持补全、位图回收、保活重启不再重置倒计时 |
-| 3.0.1 | 47 | 揭示圆心对齐滑块、切配色不再闪屏、换肤卡顿治理 |
-| 3.0.0 | 46 | 换肤流程重构（状态保持 / 首帧揭示 / 全量变色）、动效统一 |
+| 3.0.0 | 48 | 查歌页（曲库搜索 + 离线识图 + 歌曲详情 + 曲绘优化）、谱面配色与排版、后台保活修复、应用内检查更新；换肤流程重构（状态保持 / 首帧揭示 / 全量变色） |
 | 2.4.3 | 45 | 水波纹跟随配色、换肤过渡提速、连点不再丢请求、幕布位图回收 |
 | 2.4.2 | 44 | 修换肤后配色选择空白、MD3 夜间滑块压字；MD3 主题色跟随配色 |
 | 2.4.1 | 43 | 修 Miuix 按钮配色回退、色点白底、图标与指示器不跟随强调色 |
@@ -66,9 +61,9 @@ MaimaiHelper Plus（`vip.cdms.maimaihelper`）· Material 3 + Miuix 单包。原
 
 ---
 
-## 3.0.2（versionCode 48）
+## 3.0.0（versionCode 48）
 
-**新增（同版追加）：底部导航「查歌」页（第三方 API 查歌、截图识曲与歌曲详情）**
+**新增：底部导航「查歌」页（第三方 API 查歌、截图识曲与歌曲详情）**
 
 - 底部导航在「服务器状态」与「设置」之间新增「查歌」页，MD3 / Miuix 双分支同步，
   布局沿用原有控件 ID 与主题写法，换肤重建、旋转恢复、返回键逻辑一并接入。
@@ -108,10 +103,18 @@ MaimaiHelper Plus（`vip.cdms.maimaihelper`）· Material 3 + Miuix 单包。原
   与划掉任务自拉空转；「后台保活通知」开关本身即可让服务常驻（无需依赖定时获取或 Shizuku），
   开启后台保活或 Shizuku 保活时会先说明用途再申请通知权限，拒绝则自动关闭对应开关并回退；
   返回前台时同步服务状态。
-- 新增 `SearchClient.java`、`ic_search` / `ic_search_outline` 矢量图标与三种语言文案；
-  版本号保持 **3.0.2（versionCode 48）** 不变。
+- 新增 `SearchClient.java`、`ic_search` / `ic_search_outline` 矢量图标与三种语言文案。
 
-一轮针对 3.0.x 换肤流水线的代码审计，修掉 4 处可证缺陷。
+**新增：应用内检查更新**
+
+- 设置页新增「检查更新」入口，点击请求仓库根目录 `VERSION` 文件（附带时间戳参数和
+  `Cache-Control: no-cache` 请求头，避免命中缓存）。
+- `VERSION` 第一行为「版本号 versionCode」，之后每行是更新摘要；检测到 versionCode
+  大于当前版本时弹窗展示当前版本、最新版本与更新说明，可直接前往仓库；已是最新版本
+  或网络失败时给出提示。
+- 本版本合并原 3.0.1、3.0.2 的全部改动，版本号统一为 **3.0.0（versionCode 48）**。
+
+一轮针对换肤流水线的代码审计，修掉 4 处可证缺陷。
 
 **修复：取码中途换肤，加载状态被复原成「点击获取」**
 
@@ -149,8 +152,6 @@ MaimaiHelper Plus（`vip.cdms.maimaihelper`）· Material 3 + Miuix 单包。原
   于是 `switch_thumb` / `switch_track` 每次都被误报为「未定义」（实为文件存在、编译产物完好）。
 - 已把状态色文件名纳入已定义集合，消除这条长期噪音 WARN。
 
-## 3.0.1（versionCode 47）
-
 **修复：揭示动画的圆心没对齐滑块**
 
 - 原来取的是 `ACTION_UP` 的手指坐标。拖动时手指早就偏离了最终吸附的格子，
@@ -175,8 +176,6 @@ MaimaiHelper Plus（`vip.cdms.maimaihelper`）· Material 3 + Miuix 单包。原
 | 系统栏配色 | 每帧调 `setStatusBarColor`（每帧一次窗口事务） | 量化到 20 段，约 50fps 的观感，窗口事务降到 1/3 |
 - 曲线从 `(0.18, 0, 0.1, 1)` 换成更平顺的 `(0.2, 0, 0, 1)`，时长 380 → 400ms。
 - 截图拿不到时不再硬做圆形揭示（没有像素可挖洞），退化为整体淡出。
-
-## 3.0.0（versionCode 46）
 
 **换肤流程按「流水线」重构**
 

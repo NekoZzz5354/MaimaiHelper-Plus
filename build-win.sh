@@ -34,8 +34,8 @@ JAVA=$JAVA_HOME_U/bin/java.exe
 JAVAC=$JAVA_HOME_U/bin/javac.exe
 
 # ---------------- 版本号 ----------------
-VER=$(cut -d' ' -f1 "$PROJ/VERSION")
-CODE=$(cut -d' ' -f2 "$PROJ/VERSION")
+VER=$(head -n 1 "$PROJ/VERSION" | cut -d' ' -f1)
+CODE=$(head -n 1 "$PROJ/VERSION" | cut -d' ' -f2)
 CHANNEL=""
 if [ -f "$PROJ/CHANNEL" ]; then
   CHANNEL=$(tr -d '[:space:]' < "$PROJ/CHANNEL")

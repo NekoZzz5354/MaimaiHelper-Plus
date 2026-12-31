@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- HyperOS / Miuix 鍒嗘敮涓撶敤甯冨眬锛氫笌 MD3 鍒嗘敮缁撴瀯瀹屽叏鐙珛锛屼粎淇濇寔鎺т欢 ID 涓€鑷?-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
@@ -495,6 +495,58 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="3dp"
                                     android:text="@string/item_ui_desc"
+                                    android:textColor="@color/on_surface_variant"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_chevron_right"
+                                android:tint="@color/on_surface_variant" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="18dp"
+                            android:background="@color/outline_variant" />
+
+                        <LinearLayout
+                            android:id="@+id/item_update"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="?android:attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingLeft="18dp"
+                            android:paddingTop="17dp"
+                            android:paddingRight="14dp"
+                            android:paddingBottom="17dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:text="@string/item_update"
+                                    android:textColor="@color/on_surface"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/item_update_desc"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="3dp"
+                                    android:text="@string/item_update_desc"
                                     android:textColor="@color/on_surface_variant"
                                     android:textSize="12sp" />
                             </LinearLayout>

@@ -50,14 +50,13 @@
 | `merge_res.py` | 合并基础资源与覆盖层到 `out/md3/res-merged/` |
 | `gen_icon.py` | 重新生成应用图标（需 Pillow，非构建必需，改图标时才用） |
 | `proguard.txt` | R8 收缩配置（只保留应用自身类，裁掉未用到的解码器） |
-| `VERSION` | 版本号：`3.0.2 48`（versionName versionCode，空格分隔） |
+| `VERSION` | 版本号：首行 `3.0.0 48`（versionName versionCode，空格分隔），其余行为更新摘要 |
 | `CHANNEL` | 预发布后缀，当前为空（正式版）；写 `BETA1` 等则拼到版本名后 |
 | `maimaihelper-ui.keystore` | **签名密钥**（md3 包使用，口令 `maimaihelper`） |
 | `maimaihelper-miuix.keystore` | 旧 Miuix 独立分支密钥（2.2.2 起停用，仅历史保留） |
 | `README.md` | 工程说明：逆向结论、两套界面、目录、构建与发布规则 |
 | `CHANGELOG-Android.md` | 安卓完整更新日志（版本总览 + 每版改动细节） |
-| `CHANGELOG.md` | 三端更新日志索引 |
-| `CHANGELOG-HarmonyOS.md` / `CHANGELOG-Server.md` | 鸿蒙 / 服务端日志（`release.sh` 会一并上传，故随包） |
+| `CHANGELOG.md` | 更新日志索引 |
 | `GPL-3.0.txt` | GPL-3.0 许可全文 |
 | `THIRD-PARTY-NOTICES.txt` | 第三方组件声明（ZXing / Shizuku / Poppins / Consolas / isMaiDown / 原程序） |
 | `MIGRATION.md` | 本迁移说明 |

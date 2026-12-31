@@ -14,6 +14,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -213,6 +214,8 @@ public class MainActivity extends Activity {
     private SharedPreferences uiPrefs;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ExecutorService net = Executors.newSingleThreadExecutor();
+    private final ExecutorService updateNet = Executors.newSingleThreadExecutor();
+    private boolean updateChecking;
 
     /** 带 uiMode 覆盖的主题上下文，所有颜色与样式都从这里取。 */
     private Context themeCtx;
@@ -1284,6 +1287,7 @@ public class MainActivity extends Activity {
         btnEye.setOnClickListener(v -> toggleTokenVisibility());
         findViewById(R.id.item_language).setOnClickListener(v -> openDetail(DETAIL_LANGUAGE));
         findViewById(R.id.item_ui).setOnClickListener(v -> showUiStyleDialog());
+        findViewById(R.id.item_update).setOnClickListener(v -> checkForUpdates());
         btnTest.setOnClickListener(v -> runConnectionTest());
         switchTestMode.setOnCheckedChangeListener((button, checked) -> {
             prefs.edit().putBoolean(KEY_TEST_MODE, checked).apply();
@@ -4930,6 +4934,76 @@ public class MainActivity extends Activity {
         styleDialog(dialog);
     }
 
+    private long currentVersionCode() {
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            if (Build.VERSION.SDK_INT >= 28) {
+                return info.getLongVersionCode();
+            }
+            return info.versionCode;
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    /** 请求仓库 VERSION 文件检查是否有新版本。 */
+    private void checkForUpdates() {
+        if (updateChecking) {
+            return;
+        }
+        updateChecking = true;
+        toast(R.string.update_checking);
+        updateNet.execute(() -> {
+            try {
+                UpdateChecker.Info info = UpdateChecker.fetch();
+                ui.post(() -> {
+                    updateChecking = false;
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    showUpdateResult(info);
+                });
+            } catch (Exception e) {
+                ui.post(() -> {
+                    updateChecking = false;
+                    if (!isFinishing() && !isDestroyed()) {
+                        toast(R.string.update_failed);
+                    }
+                });
+            }
+        });
+    }
+
+    private void showUpdateResult(UpdateChecker.Info info) {
+        long currentCode = currentVersionCode();
+        if (info.versionCode > currentCode) {
+            String notes = info.notes == null || info.notes.isEmpty()
+                    ? str(R.string.update_no_notes) : info.notes;
+            String body = String.format(Locale.getDefault(), str(R.string.update_dialog_body),
+                    versionName(), currentCode, info.versionName, info.versionCode, notes);
+            String title = String.format(Locale.getDefault(),
+                    str(R.string.update_available_title), info.versionName);
+            AlertDialog dialog = new AlertDialog.Builder(themeCtx)
+                    .setTitle(title)
+                    .setMessage(body)
+                    .setPositiveButton(R.string.update_open_repo, (d, w) -> openRepository())
+                    .setNegativeButton(R.string.action_close, null)
+                    .create();
+            dialog.show();
+            styleDialog(dialog);
+        } else {
+            toast(R.string.update_latest, versionName());
+        }
+    }
+
+    private void openRepository() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(UpdateChecker.REPO_URL)));
+        } catch (Exception e) {
+            toast(R.string.update_failed);
+        }
+    }
+
     private void styleDialog(AlertDialog dialog) {
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawable(
@@ -6255,6 +6329,7 @@ public class MainActivity extends Activity {
         searchGen++;
         stopPulse();
         net.shutdownNow();
+        updateNet.shutdownNow();
         statusNet.shutdownNow();
         searchNet.shutdownNow();
         coverNet.shutdownNow();

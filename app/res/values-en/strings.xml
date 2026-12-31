@@ -292,4 +292,14 @@ Original author information: MaimaiHelper / vip.cdms (original APK package), lic
     <string name="chart_section_dx">DX charts</string>
     <string name="chart_section_utage">Utage charts</string>
     <string name="chart_both_types">Classic + DX</string>
+
+    <string name="item_update">Check for updates</string>
+    <string name="item_update_desc">Check for a new version via the repository VERSION file</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_failed">Failed to check for updates. Check your network and try again.</string>
+    <string name="update_latest">You are on the latest version (%1$s)</string>
+    <string name="update_available_title">New version %1$s</string>
+    <string name="update_dialog_body">Current version: %1$s (%2$d)\nLatest version: %3$s (%4$d)\n\nWhat\'s new:\n%5$s</string>
+    <string name="update_no_notes">No release notes provided.</string>
+    <string name="update_open_repo">Open repository</string>
 </resources>

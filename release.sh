@@ -26,7 +26,7 @@ DAV_URL=${DAV_URL%/}
 
 # 三份日志在工作区根目录有一份主副本，工程内还有一份（随源码包分发）。
 # 上传读的是工程内那份，两者容易漂移，发版前先同步，免得把旧日志传上去。
-for doc in CHANGELOG-Android.md CHANGELOG-HarmonyOS.md CHANGELOG-Server.md CHANGELOG.md; do
+for doc in CHANGELOG-Android.md CHANGELOG.md; do
   if [ -f "$PROJ/../$doc" ] && ! cmp -s "$PROJ/../$doc" "$PROJ/$doc"; then
     # 以「较新的那份」为准：只往一个方向覆盖，容易把刚写的内容冲掉
     # （2.4.0 就发生过：改了工程内那份，发版时被根目录的旧副本覆盖）
@@ -57,11 +57,12 @@ if [ "$PLATFORM" != "harmony" ]; then
 python3 - "$PROJ/VERSION" "$BUMP" <<'PY'
 import sys
 path, kind = sys.argv[1], sys.argv[2]
-ver, code = open(path).read().split()
+lines = open(path, "r", encoding="utf-8").read().splitlines()
+ver, code = lines[0].split()
 code = int(code)
 if kind == "none":
     # 支持 2.1.7-1 这类带后缀的版本名：不递增时原样保留
-    open(path, "w").write("%s %d\n" % (ver, code))
+    first = "%s %d" % (ver, code)
 else:
     parts = [int(x) for x in ver.split(".")]
     if kind == "patch":
@@ -76,7 +77,8 @@ else:
     else:
         raise SystemExit("bump 只能是 patch | minor | major | none")
     code += 1
-    open(path, "w").write("%d.%d.%d %d\n" % (parts[0], parts[1], parts[2], code))
+    first = "%d.%d.%d %d" % (parts[0], parts[1], parts[2], code)
+open(path, "w", encoding="utf-8").write("\n".join([first] + lines[1:]) + "\n")
 PY
 fi
 read -r VER CODE < "$PROJ/VERSION"
@@ -133,7 +135,7 @@ if [ "$PLATFORM" != "harmony" ]; then
   # ---------- 3. 源码包（不含签名密钥） ----------
   cd "$PROJ"
   rm -f "$PROJ/out/$SRCNAME"
-  zip -qr "$PROJ/out/$SRCNAME" app libs tools build.sh build-win.sh toolchain.sh release.sh merge_res.py gen_miuix_embed.py gen_icon.py proguard.txt README.md CHANGELOG.md CHANGELOG-Android.md CHANGELOG-HarmonyOS.md CHANGELOG-Server.md GPL-3.0.txt THIRD-PARTY-NOTICES.txt VERSION
+  zip -qr "$PROJ/out/$SRCNAME" app libs tools build.sh build-win.sh toolchain.sh release.sh merge_res.py gen_miuix_embed.py gen_icon.py proguard.txt README.md CHANGELOG.md CHANGELOG-Android.md GPL-3.0.txt THIRD-PARTY-NOTICES.txt VERSION
   SRC="$PROJ/out/$SRCNAME"
 else
   echo "==> 只发鸿蒙：跳过安卓编译与源码打包"
@@ -229,7 +231,6 @@ if [ -n "$HAP" ] || [ -n "$HAPBIN" ]; then
   mkcol "$REL_HAR"
   [ -n "$HAPBIN" ] && put "$HAPBIN" "$REL_HAR/$HAPBINNAME"
   put "$HAP" "$REL_HAR/$HAPNAME"
-  put "$PROJ/CHANGELOG-HarmonyOS.md" "$REL_HAR/CHANGELOG-HarmonyOS.md"
   put "$PROJ/GPL-3.0.txt" "$REL_HAR/GPL-3.0.txt"
   [ -n "$HAR_PREVIEW" ] && put "$HAR_PREVIEW" "$REL_HAR/ui-preview.png"
   [ -f "$HARMONY_DIR/README.md" ] && put "$HARMONY_DIR/README.md" "$REL_HAR/README.md"
@@ -252,7 +253,6 @@ if [ -n "$HAPBIN" ] || [ -n "$HAP" ]; then
   refresh_latest "harmony/latest"
   [ -n "$HAPBIN" ] && put "$HAPBIN" "harmony/latest/$HAPBINNAME"
   put "$HAP" "harmony/latest/$HAPNAME"
-  put "$PROJ/CHANGELOG-HarmonyOS.md" "harmony/latest/CHANGELOG-HarmonyOS.md"
   put "$PROJ/GPL-3.0.txt" "harmony/latest/GPL-3.0.txt"
   [ -n "$HAR_PREVIEW" ] && put "$HAR_PREVIEW" "harmony/latest/ui-preview.png"
   [ -f "$HARMONY_DIR/README.md" ] && put "$HARMONY_DIR/README.md" "harmony/latest/README.md"
@@ -261,12 +261,8 @@ fi
 echo "==> 平台文档"
 put "$PROJ/README.md" "android/README.md"
 put "$PROJ/CHANGELOG-Android.md" "android/CHANGELOG-Android.md"
-put "$PROJ/CHANGELOG-HarmonyOS.md" "harmony/CHANGELOG-HarmonyOS.md"
-put "$PROJ/CHANGELOG-Server.md" "server/CHANGELOG-Server.md"
 # 根目录放三份日志 + 总目录，总目录里的相对链接才点得开
 put "$PROJ/CHANGELOG-Android.md" "CHANGELOG-Android.md"
-put "$PROJ/CHANGELOG-HarmonyOS.md" "CHANGELOG-HarmonyOS.md"
-put "$PROJ/CHANGELOG-Server.md" "CHANGELOG-Server.md"
 put "$PROJ/CHANGELOG.md" "CHANGELOG.md"
 put "$PROJ/GPL-3.0.txt" "GPL-3.0.txt"
 if [ -f "$HARMONY_DIR/README.md" ]; then
@@ -289,7 +285,7 @@ HAR_VER="$HARMONY_VER" HAR_CODE="${HARMONY_CODE:-0}" HAR_REL="$REL_HAR" \
 APK="$APK" APKNAME="$APKNAME" SRC="$SRC" SRCNAME="$SRCNAME" PLATFORM="$PLATFORM" \
 HAP="$HAP" HAPNAME="$HAPNAME" HAPBIN="$HAPBIN" HAPBINNAME="$HAPBINNAME" \
 PREVIEW="$PROJ/preview.png" HAR_PREVIEW="$HAR_PREVIEW" \
-README="$PROJ/README.md" CHANGELOG_AND="$PROJ/CHANGELOG-Android.md" CHANGELOG_HAR="$PROJ/CHANGELOG-HarmonyOS.md" GPL="$PROJ/GPL-3.0.txt" \
+README="$PROJ/README.md" CHANGELOG_AND="$PROJ/CHANGELOG-Android.md" GPL="$PROJ/GPL-3.0.txt" \
 python3 - "$TMP" <<'PY'
 import datetime, hashlib, json, os, sys
 
@@ -358,7 +354,7 @@ if env.get("APK"):
 # ---------- harmony ----------
 if env.get("HAPBIN") or env.get("HAP"):
     files = [rec(env["HAPBINNAME"], env["HAPBIN"]), rec(env["HAPNAME"], env["HAP"]),
-             rec("CHANGELOG-HarmonyOS.md", env["CHANGELOG_HAR"]), rec("GPL-3.0.txt", env["GPL"]),
+             rec("GPL-3.0.txt", env["GPL"]),
              rec("ui-preview.png", env.get("HAR_PREVIEW"))]
     files = [f for f in files if f]
     hap = files[0]

@@ -2,16 +2,19 @@
 
 MaimaiHelper 安卓客户端的社区修改版：在保留原有二维码获取与解析逻辑的基础上，用 Material 3 / Miuix 重做了界面，并加入了服务器状态、查歌与离线识曲、后台保活等能力。
 
+> 当前版本：**3.0.0**（versionCode **48**），单包 APK，内置 Material 3 / Miuix 两套界面，可在应用内切换。
+
 ## 功能
 
 - **二维码获取**：填写服务端地址与令牌后向服务端请求登录二维码；支持点击获取、重新获取、测试连接与连接测试。
-- **二维码解析**：使用 ZXing 在本机多轮解码（原图 → 反色 → 降采样 → 纯码模式 → 二值化 → 裁剪等），也支持在线解析服务与自定义接口。
+- **二维码解析**：使用 ZXing 在本机多轮解码（原图 → 反色 → 降采样 → 纯码模式 → 二值化 → 裁剪等），也支持在线解析服务（GoQR / ZXing 在线）与自定义接口。
 - **服务器状态**：底部第二个页签，显示舞萌 DX 探针状态（isMaiDown），60 秒自动刷新。
-- **查歌**：底部第三个页签，按歌名 / 别名 / 曲师 / 谱师检索 LXNS 曲库，本地缓存 3 天；结果卡片展示曲绘、曲名、曲师及各难度定数，点击进入歌曲详情二级页，查看谱面定数、谱师与物量明细。
+- **查歌**：底部第三个页签，按歌名 / 别名 / 曲师 / 谱师检索 LXNS 曲库，本地缓存 3 天；结果卡片展示曲绘、曲名、曲师及各难度定数色块（经典 / DX / 宴会场），点击进入歌曲详情二级页，查看谱面定数、谱师与物量明细。
 - **截图识曲**：本地选图后用 ML Kit 中文离线 OCR 识别截图文案，再按曲名 / 别名模糊匹配曲库，不依赖外部识图接口。
 - **曲绘加载**：常规曲目从 LXNS 资源站取图，宴会場曲目走 diving-fish 并互为兜底；图片压缩后缓存，失败时保留占位。
 - **外观与语言**：Material 3 / Miuix 双风格、跟随系统 / 浅色 / 深色三档外观；简体中文、繁體中文、English 三语言。
 - **后台保活**：前台服务（`specialUse`）+ 部分唤醒锁；可选 Shizuku / Root 方式写入系统省电白名单，并定期重放。Android 13+ 未授予通知权限时不会空转；「后台保活通知」开关本身即可让服务常驻。
+- **检查更新**：设置页点击「检查更新」会读取仓库根目录的 `VERSION` 文件（附带时间戳参数破坏缓存），对比 versionCode 后在应用内展示新版本号与更新摘要，并可一键前往仓库。
 - **定时获取与有效期**：设置内可开启定时获取（≥60 秒）与二维码有效期（0–300 秒），支持通知、到期提醒与作废旧码。
 - **桌面小组件与控制中心磁贴**：2×2 / 3×3 小组件原地刷新二维码，磁贴一键取码。
 - **测试模式**：不访问服务器，使用 ZXing 本地生成示例二维码，便于离线验证界面与流程。
@@ -58,7 +61,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-win.ps1
 out/maimaihelper-plus-<VERSION>-md3.apk
 ```
 
-`VERSION` 文件格式为 `版本号 versionCode`（当前为 `3.0.2 48`）。
+`VERSION` 文件第一行为 `版本号 versionCode`（当前为 `3.0.0 48`），之后每行是更新摘要；应用内「检查更新」会读取该文件并展示更新内容。
 
 ### 离线 OCR 依赖
 
@@ -94,7 +97,7 @@ maimaihelper-android/
 ├─ merge_res.py
 ├─ VERSION / CHANNEL
 ├─ CHANGELOG-Android.md            完整更新日志
-├─ CHANGELOG.md                    多平台日志索引
+├─ CHANGELOG.md                    更新日志索引
 ├─ GPL-3.0.txt
 └─ THIRD-PARTY-NOTICES.txt
 ```
@@ -103,9 +106,11 @@ maimaihelper-android/
 
 ## 说明
 
+- 本仓库目前只上传应用源码，**尚未发布 Release 与 APK**；构建产物请按上面的步骤自行生成。
+- 应用内「检查更新」只提示新版本并跳转仓库，不会自动下载安装 APK。
 - 版本号以根目录 `VERSION` 文件为准；更新内容记录在 [CHANGELOG-Android.md](CHANGELOG-Android.md)。
 - 原生项目：[SomeUtils/MaimaiHelper](https://github.com/SomeUtils/MaimaiHelper)。
 
 ## 许可
 
-本程序是 MaimaiHelper 的修改版本，按 **GNU General Public License v3.0** 分发，全文见 [GPL-3.0](LICENSE)。原始版权归 MaimaiHelper 原作者所有，界面与功能修改同样以 GPL-3.0 授权。第三方组件许可见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。
+本程序是 MaimaiHelper 的修改版本，按 **GNU General Public License v3.0** 分发，全文见 [GPL-3.0.txt](GPL-3.0.txt)。原始版权归 MaimaiHelper 原作者所有，界面与功能修改同样以 GPL-3.0 授权。第三方组件许可见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。

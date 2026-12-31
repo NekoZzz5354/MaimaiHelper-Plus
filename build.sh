@@ -15,8 +15,8 @@ FLAVOR=${FLAVOR:-md3}
 PY=$(command -v python3 || command -v python || true)
 [ -n "$PY" ] || { echo "缺 Python 3（PATH 中需有 python3 或 python）" >&2; exit 1; }
 
-VER=$(cut -d' ' -f1 "$PROJ/VERSION")
-CODE=$(cut -d' ' -f2 "$PROJ/VERSION")
+VER=$(head -n 1 "$PROJ/VERSION" | cut -d' ' -f1)
+CODE=$(head -n 1 "$PROJ/VERSION" | cut -d' ' -f2)
 # 预发布通道后缀（例如 BETA1）：写在 CHANNEL 文件里，留空即正式版
 CHANNEL=""
 if [ -f "$PROJ/CHANNEL" ]; then
