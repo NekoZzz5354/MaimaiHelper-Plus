@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Miuix / HyperOS 风格：中性底 + 单一强调蓝 -->
+    <color name="mx_primary">#FF3482FF</color>
+    <color name="mx_on_primary">#FFFFFFFF</color>
+    <color name="mx_primary_container">#FFE3EDFF</color>
+    <color name="mx_on_primary_container">#FF0A2E66</color>
+
+    <color name="mx_secondary">#FF5A5A5A</color>
+    <color name="mx_on_secondary">#FFFFFFFF</color>
+    <color name="mx_secondary_container">#FFEDEDED</color>
+    <color name="mx_segment_pill">#FFFFFFFF</color>
+    <color name="mx_on_secondary_container">#FF1A1A1A</color>
+
+    <color name="mx_surface">#FFF7F7F7</color>
+    <color name="mx_surface_container_lowest">#FFFFFFFF</color>
+    <color name="mx_surface_container_low">#FFFFFFFF</color>
+    <color name="mx_surface_container">#FFFFFFFF</color>
+    <color name="mx_surface_container_high">#FFF2F2F2</color>
+    <color name="mx_surface_container_highest">#FFEDEDED</color>
+
+    <color name="mx_on_surface">#FF191919</color>
+    <color name="mx_on_surface_variant">#FF6B6B6B</color>
+    <color name="mx_outline">#FFC8C8C8</color>
+    <color name="mx_outline_variant">#FFE6E6E6</color>
+    <color name="mx_error">#FFE5484D</color>
+    <color name="mx_on_error_container">#FF8C1D18</color>
+    <color name="mx_on_surface_disabled">#61191919</color>
+
+    <!-- 桌面小组件：强调蓝细描边 -->
+    <color name="mx_widget_stroke">#1F3482FF</color>
+</resources>

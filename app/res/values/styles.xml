@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/surface</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorControlHighlight">?attr/accentRipple</item>
+        <item name="android:colorControlActivated">@color/primary</item>
+        <!-- 主题配色：默认跟随本风格的主色，AppTheme.AccentXxx 可覆盖 -->
+        <item name="accentPrimary">@color/primary</item>
+        <item name="accentOnPrimary">@color/on_primary</item>
+        <item name="accentContainer">@color/secondary_container</item>
+        <item name="accentOnContainer">@color/on_secondary_container</item>
+        <item name="accentRipple">#1F6750A4</item>
+        <item name="accentRippleStrong">#336750A4</item>
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">@color/on_surface</item>
+        <item name="android:textColorSecondary">@color/on_surface_variant</item>
+        <item name="android:textColorHint">@color/on_surface_variant</item>
+    </style>
+
+    <style name="TextAppearance.HeadlineSmall" parent="@android:style/TextAppearance.Material.Headline">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="TextAppearance.TitleLarge" parent="@android:style/TextAppearance.Material.Title">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+    </style>
+
+    <style name="TextAppearance.BodyMedium" parent="@android:style/TextAppearance.Material.Body1">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/on_surface_variant</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+
+    <style name="TextAppearance.LabelMedium" parent="@android:style/TextAppearance.Material.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/on_surface_variant</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <style name="Widget.Field" parent="@android:style/Widget.Material.EditText">
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:textColorHint">@color/on_surface_variant</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textCursorDrawable">@null</item>
+    </style>
+
+    <!-- 设置页里的内联数字输入（秒） -->
+    <style name="Widget.NumberField" parent="Widget.Field">
+        <item name="android:layout_width">84dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:inputType">number</item>
+        <item name="android:maxLength">7</item>
+    </style>
+
+</resources>

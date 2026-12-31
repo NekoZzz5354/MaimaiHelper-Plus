@@ -1,0 +1,42 @@
+本程序包含以下第三方组件：
+
+1. ZXing ("Zebra Crossing") core
+   版权：Copyright 2008 ZXing authors
+   许可：Apache License, Version 2.0
+   用途：离线解析二维码内容
+   源码：https://github.com/zxing/zxing
+   许可全文：https://www.apache.org/licenses/LICENSE-2.0
+
+Apache-2.0 与 GPL-3.0 兼容，本程序的整体仍按 GPL-3.0 分发。
+
+
+2. Consolas 字体（assets/fonts/consola.ttf）
+   版权：Copyright Microsoft Corporation
+   用途：仅用于显示二维码解析结果中的西文内容（等宽显示，便于核对链接与令牌）
+   说明：该字体文件由使用者提供。Consolas 为 Microsoft 的商用字体，随附分发前请自行确认授权；
+        若内容包含非西文字符，界面会自动回退到系统字体。
+
+
+3. Shizuku API（libs/shizuku-*.jar）
+   版权：Copyright 2017-2024 Rikka
+   许可：MIT License
+   用途：在用户主动授权后，借 Shizuku 的 shell 权限把应用加入省电白名单
+   源码：https://github.com/RikkaApps/Shizuku-API
+   许可全文：https://github.com/RikkaApps/Shizuku-API/blob/master/LICENSE
+
+4. 服务器状态数据（isMaiDown）
+   接口：https://mai.chongxi.us/api/bot
+   用途：展示舞萌 DX 各探针服务的运行状态，数据与判定由 isMaiDown 提供
+   站点：https://mai.chongxi.us
+
+5. 原始程序
+   名称：MaimaiHelper（APK 包名 vip.cdms.maimaihelper，原始版本 1.0.0）
+   许可：GNU General Public License v3.0
+   说明：本修改版基于原始程序修改，原始版权归原作者所有；
+        本仓库未删除或替换任何原始版权、作者与许可声明。
+
+
+6. Poppins 字体（tools/Poppins-ExtraBold.ttf）
+   版权：Copyright 2020 The Poppins Project Authors
+   许可：SIL Open Font License 1.1（全文见 tools/OFL-Poppins.txt）
+   用途：仅用于生成应用图标中的 M 与加号字形

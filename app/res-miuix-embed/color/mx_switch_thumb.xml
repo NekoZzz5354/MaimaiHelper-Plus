@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Miuix 开关：关闭态不用 Material 的浅灰，跟随 HyperOS 的白色浮球 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:color="#FFFFFFFF" />
+    <item android:color="#FFFFFFFF" />
+</selector>

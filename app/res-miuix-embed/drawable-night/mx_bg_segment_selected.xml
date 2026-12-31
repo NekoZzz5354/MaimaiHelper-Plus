@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 深色下选中项要比轨道亮一档，否则白色胶囊换成深灰后会「陷」进轨道里 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/mx_surface_container_highest" />
+    <corners android:radius="999dp" />
+</shape>

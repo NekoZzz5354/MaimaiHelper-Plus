@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    主题配色覆盖层。用法：Activity 在构造主题上下文时传入对应 style，
+    ContextThemeWrapper(this, R.style.AppTheme_AccentGreen)。
+
+    <p>每个 style 继承 AppTheme（各自分支持有的那份），因此只覆盖强调色，
+    底、卡片、文字等配色与深浅色处理完全沿用原有主题。
+-->
+<resources>
+    <style name="AppTheme.AccentBlue" parent="AppTheme">
+        <item name="accentPrimary">@color/accent_blue</item>
+        <item name="accentOnPrimary">@color/accent_on_blue</item>
+        <item name="accentContainer">@color/accent_blue_container</item>
+        <item name="accentOnContainer">@color/accent_blue_on_container</item>
+        <item name="accentRipple">#1F3482FF</item>
+        <item name="accentRippleStrong">#333482FF</item>
+        <item name="android:colorAccent">@color/accent_blue</item>
+        <item name="android:colorControlActivated">@color/accent_blue</item>
+    </style>
+
+    <style name="AppTheme.AccentGreen" parent="AppTheme">
+        <item name="accentPrimary">@color/accent_green</item>
+        <item name="accentOnPrimary">@color/accent_on_green</item>
+        <item name="accentContainer">@color/accent_green_container</item>
+        <item name="accentOnContainer">@color/accent_green_on_container</item>
+        <item name="accentRipple">#1F12A150</item>
+        <item name="accentRippleStrong">#3312A150</item>
+        <item name="android:colorAccent">@color/accent_green</item>
+        <item name="android:colorControlActivated">@color/accent_green</item>
+    </style>
+
+    <style name="AppTheme.AccentOrange" parent="AppTheme">
+        <item name="accentPrimary">@color/accent_orange</item>
+        <item name="accentOnPrimary">@color/accent_on_orange</item>
+        <item name="accentContainer">@color/accent_orange_container</item>
+        <item name="accentOnContainer">@color/accent_orange_on_container</item>
+        <item name="accentRipple">#1FF08C00</item>
+        <item name="accentRippleStrong">#33F08C00</item>
+        <item name="android:colorAccent">@color/accent_orange</item>
+        <item name="android:colorControlActivated">@color/accent_orange</item>
+    </style>
+
+    <style name="AppTheme.AccentRed" parent="AppTheme">
+        <item name="accentPrimary">@color/accent_red</item>
+        <item name="accentOnPrimary">@color/accent_on_red</item>
+        <item name="accentContainer">@color/accent_red_container</item>
+        <item name="accentOnContainer">@color/accent_red_on_container</item>
+        <item name="accentRipple">#1FE5484D</item>
+        <item name="accentRippleStrong">#33E5484D</item>
+        <item name="android:colorAccent">@color/accent_red</item>
+        <item name="android:colorControlActivated">@color/accent_red</item>
+    </style>
+
+    <style name="AppTheme.AccentPurple" parent="AppTheme">
+        <item name="accentPrimary">@color/accent_purple</item>
+        <item name="accentOnPrimary">@color/accent_on_purple</item>
+        <item name="android:colorAccent">@color/accent_purple</item>
+        <item name="android:colorControlActivated">@color/accent_purple</item>
+    </style>
+
+    <style name="AppTheme.AccentTeal" parent="AppTheme">
+        <item name="accentPrimary">@color/accent_teal</item>
+        <item name="accentOnPrimary">@color/accent_on_teal</item>
+        <item name="accentContainer">@color/accent_teal_container</item>
+        <item name="accentOnContainer">@color/accent_teal_on_container</item>
+        <item name="accentRipple">#1F0FA3A3</item>
+        <item name="accentRippleStrong">#330FA3A3</item>
+        <item name="android:colorAccent">@color/accent_teal</item>
+        <item name="android:colorControlActivated">@color/accent_teal</item>
+    </style>
+
+    <!--
+        默认项在 Miuix 风格下的实现：直接取 mx_ 前缀的 Miuix 主色。
+        这样默认配色仍是 Miuix 的蓝（深色自动跟着 values-night 变成 #4C8DFF），
+        不会因为共用 AppTheme 而退化成 MD3 的紫。
+    -->
+    <style name="AppTheme.AccentMiuix" parent="AppTheme">
+        <item name="accentPrimary">@color/mx_primary</item>
+        <item name="accentOnPrimary">@color/mx_on_primary</item>
+        <!-- Miuix 的 tonal 按钮本来就是中性灰，默认项保持原样 -->
+        <item name="accentContainer">@color/mx_secondary_container</item>
+        <item name="accentOnContainer">@color/mx_on_secondary_container</item>
+        <item name="accentRipple">#143482FF</item>
+        <item name="accentRippleStrong">#333482FF</item>
+        <item name="android:colorAccent">@color/mx_primary</item>
+        <item name="android:colorControlActivated">@color/mx_primary</item>
+    </style>
+</resources>

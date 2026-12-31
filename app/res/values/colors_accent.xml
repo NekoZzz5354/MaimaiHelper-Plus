@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    可选的主题配色。默认项（AppTheme 自身）跟随界面风格：MD3 紫 / Miuix 蓝。
+    这里只覆盖强调色相关的两个属性，其余配色不动。
+-->
+<resources>
+    <color name="accent_blue">#FF3482FF</color>
+    <color name="accent_on_blue">#FFFFFFFF</color>
+
+    <color name="accent_green">#FF12A150</color>
+    <color name="accent_on_green">#FFFFFFFF</color>
+
+    <!-- 橙色偏亮，白字对比度不够，前景用深色 -->
+    <color name="accent_orange">#FFF08C00</color>
+    <color name="accent_on_orange">#FF1A1A1A</color>
+
+    <color name="accent_red">#FFE5484D</color>
+    <color name="accent_on_red">#FFFFFFFF</color>
+
+    <color name="accent_purple">#FF8B5CF6</color>
+    <color name="accent_on_purple">#FFFFFFFF</color>
+
+    <color name="accent_teal">#FF0FA3A3</color>
+    <color name="accent_on_teal">#FFFFFFFF</color>
+    <color name="accent_blue_container">#FFE7F0FF</color>
+    <color name="accent_blue_on_container">#FF173A73</color>
+
+    <color name="accent_green_container">#FFE3F4EA</color>
+    <color name="accent_green_on_container">#FF084824</color>
+
+    <color name="accent_orange_container">#FFFDF1E0</color>
+    <color name="accent_orange_on_container">#FF6C3F00</color>
+
+    <color name="accent_red_container">#FFFCE9EA</color>
+    <color name="accent_red_on_container">#FF672023</color>
+
+    <color name="accent_teal_container">#FFE2F4F4</color>
+    <color name="accent_teal_on_container">#FF074949</color>
+
+</resources>

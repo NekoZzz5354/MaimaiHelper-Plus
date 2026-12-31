@@ -1,40 +1,114 @@
-# MaimaiHelper
+# MaimaiHelper Plus
 
-[![status](https://img.shields.io/github/actions/workflow/status/SomeUtils/MaimaiHelper/build-preview-client.yml?label=CLIENT%20PREVIEW%20BUILD&style=for-the-badge)](https://github.com/SomeUtils/MaimaiHelper/actions/workflows/build-preview-client.yml)
-[![status](https://img.shields.io/github/actions/workflow/status/SomeUtils/MaimaiHelper/build-preview-server.yml?label=SERVER%20PREVIEW%20BUILD&style=for-the-badge)](https://github.com/SomeUtils/MaimaiHelper/actions/workflows/build-preview-server.yml)
-[![QQ Group](https://img.shields.io/badge/QQ_Group-Cdm's_group-0099ff?style=for-the-badge&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAACE4AAAhOAFFljFgAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAARcSURBVHgB7Z2NUdswFMf%2F6XWAdALEBNAJaiZomQAzQekEJBOUTsAIzQawQekEdicgnUDVO8uHa0icSHqyJb%2Ffnc6Q5GxLT%2B9DlvwECIIgCIIgzJEFJo7WujCHc1PO7HFpiur9rDZla4%2B%2FTXky5XGxWGwhHA81uin3pjxrPx5MKU1ZQhjGNlalw1OZcmuKgvAa3fT4J81PZUoJ4QXTIN91fB703LXBNMDSNsRYVHoCQhglCrIVf8DraCY2FCVdmGjpCSMRXQC6iUh%2BYfzGbxlVCO8Qn3tMp%2FEJ6hA%2FxzJHUQVgKnlrDl8wPRSajpEv1MP09FkhMtF8gKlchWmZnl2cGn9QIxJRTJBuBj8KaRDVFEXRgIR6fwtFRY%2BIALsGJNb7W24RCXYNSLD3t0TRAlYNMI1PIadCmkQJl7lN0BRj%2FkO50hHmEdhMkL35Z6QNuxni1IAC6cOuwZwCSNn8tHwGM5wCOEP60OMTBUZYBGDt%2FznyoAAjXBqQS%2BMTrHURAQyjwAiXABTygdWXcQkgBwfcosAIlwCyWonGGQmJCToMtg4lGnAYyQkgNxSYCC4ALSuRj4JDA0QARxBcADFXFOSA%2BICR4fABCvmRVBRUIj%2FY5gWCT0kmvApiCJbpyaAakPgqiCFYZvhCm6AS%2BcKySiKYAKzzZZ9DHRFq%2FBKBCakBJfIneAcL5oQzdr59gjrjIBqQufPtE9QZhzJBJeZDUGfsLYAZON8%2BQZ1xCA0oMD%2BCdThvJzwj59vnQ4h0OF4aYBqf1v8ozJMbBMDXBAW5iUT5hAD4CiDITSQKpdgp4ImzAOzFFeZNAU98NCCH9f%2B%2BeFsAHwHM2fy0FL4zgE4CsBfNaQW0D16WwFUDCggtBTxwFYDY%2Fxe8TLGrAHJafu7L0g5InThaADMf%2Fe6igCMuGqAg9HG2CC4CGFK3GnmyL6lfPBM0cLE18hXAtz3fKTjiIoCTHZ%2FX5vHsyhz%2FID%2B2dh74x47vl64DspA%2B4MIe96lqqrR1WmG3hjtNU7oI4K0LrTvL0nMUAO1JADsBc4km2WufaALos7Gmp4UE4D1TNDE27R82w%2B4agXARQLdxa%2FSck%2B0lOWlB3V8HZP6%2Fw25%2FcBQ%2BAqjRLFKq3%2FhNsB4yAR7f%2BtDU%2B6b3XY0YUHZZfUD%2Bfc2zE8YYqD11pOjnTjcLE6aFbrYjSR32JK6saSt1%2BktW2NMYc7%2Bkd410Wcd44zNG4laKGL4iLSjyOUUEYgiABii0XUkqU5gU5X2M9b4z%2B3vCndFjjTS4zi59va0QPSuqMW2o8TfIFd3solHpaVJiBN4jErpZSXeF6SbzuDL3SMdNzE1AuccB1NgUAZVIZzxQo3nEsF6knHhEN%2FtDVjpt2DdyYNEAe%2BMr5AHtS3wBJjhyReSQtr7PJVd0xBWG1sgLNqfMZYIUmpFvgWYSv7sN%2BRL7I6Et%2Fq%2Fwtlf%2B4mX7cnTOe9I7t%2BqcY%2Bia6JyvPTcdaSpyI1nABEEQBEEQQvMP82DW%2Bu24kOQAAAAASUVORK5CYII%3D)](https://qm.qq.com/cgi-bin/qm/qr?k=Vcspr10ZnFcPd29hgPUgmxcBPsPni6pC&jump_from=webapi&authKey=uKMeRLS8aWCJwEXlYmkKeg1aBg4xmt/UbdXvEejPDOqCxhIKpqLK8Q+qG4ZFl0Nn)
+MaimaiHelper 安卓客户端的社区修改版：在保留原有二维码获取与解析逻辑的基础上，用 Material 3 / Miuix 重做了界面，并加入了服务器状态、查歌与离线识曲、后台保活等能力。
 
-> 帮您在只有基本联网安卓设备（如：手表、翻盖手机）的情况下也能轻松出勤！
+> 当前版本：**3.0.2**（versionCode **48**），单包 APK，内置 Material 3 / Miuix 两套界面，可在应用内切换。
 
-在服务端中获取二维码并将图片返回到客户端。部署文档请查看 [Github Wiki](https://github.com/SomeUtils/MaimaiHelper/wiki)。
+## 功能
 
-## 🧸 历史
+- **二维码获取**：填写服务端地址与令牌后向服务端请求登录二维码；支持点击获取、重新获取、测试连接与连接测试。
+- **二维码解析**：使用 ZXing 在本机多轮解码（原图 → 反色 → 降采样 → 纯码模式 → 二值化 → 裁剪等），也支持在线解析服务（GoQR / ZXing 在线）与自定义接口。
+- **服务器状态**：底部第二个页签，显示舞萌 DX 探针状态（isMaiDown），60 秒自动刷新。
+- **查歌**：底部第三个页签，按歌名 / 别名 / 曲师 / 谱师检索 LXNS 曲库，本地缓存 3 天；结果卡片展示曲绘、曲名、曲师及各难度定数色块（经典 / DX / 宴会场），点击进入歌曲详情二级页，查看谱面定数、谱师与物量明细。
+- **截图识曲**：本地选图后用 ML Kit 中文离线 OCR 识别截图文案，再按曲名 / 别名模糊匹配曲库，不依赖外部识图接口。
+- **曲绘加载**：常规曲目从 LXNS 资源站取图，宴会場曲目走 diving-fish 并互为兜底；图片压缩后缓存，失败时保留占位。
+- **外观与语言**：Material 3 / Miuix 双风格、跟随系统 / 浅色 / 深色三档外观；简体中文、繁體中文、English 三语言。
+- **后台保活**：前台服务（`specialUse`）+ 部分唤醒锁；可选 Shizuku / Root 方式写入系统省电白名单，并定期重放。Android 13+ 未授予通知权限时不会空转；「后台保活通知」开关本身即可让服务常驻。
+- **定时获取与有效期**：设置内可开启定时获取（≥60 秒）与二维码有效期（0–300 秒），支持通知、到期提醒与作废旧码。
+- **桌面小组件与控制中心磁贴**：2×2 / 3×3 小组件原地刷新二维码，磁贴一键取码。
+- **测试模式**：不访问服务器，使用 ZXing 本地生成示例二维码，便于离线验证界面与流程。
 
-> ~~*（其实就是一些来自原作者的废话）*~~  
+## 构建
 
-这个项目的起源很简单：我的一位朋友找我帮忙，想做一个小工具来满足他的小需求。
-我本人其实并不玩 MAIMAI，但在他演示了获取二维码的操作后，我理所当然地觉得通过自动点击的方式就可以实现他的想法，
-于是就做了这样一个简单的小工具。
-后来，他把这个项目分享到了哔哩哔哩给更多人使用。随着用户的增加，大家对工具提出了更多问题和需求。
-为了更好地满足大家的期待，我抽时间对工具进行了重构，并决定将这个项目开源，让更多人能一起使用和改进它！🥺
+工程不依赖 Gradle，直接使用 Android 构建工具链编译。
 
-## 🎈 开源
-项目采用 GNU Affero General Public License v3.0 开源。  
-更多信息请参阅 [LICENSE](LICENSE) 文件了解详情。
+### 依赖
+
+- JDK 21
+- Android SDK Build-Tools 34.0.0（`aapt2`、`d8`/`R8`、`apksigner`、`zipalign`）
+- Android API 34 平台（脚本默认使用 `platforms/android-34-ext12/android.jar`）
+- Python 3（生成资源与打包 APK 时使用）
+
+### Windows
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build-win.ps1
 ```
-Simplify your daily routine with QR codes on wearables. Scan and go MAIMAI!
-Copyright (C) 2025  Cdm2883
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as published
-by the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
+脚本默认读取以下环境变量（未设置时使用脚本内默认路径，可按本机环境修改）：
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU Affero General Public License for more details.
+- `BT`：Build-Tools 目录
+- `AJ`：`android.jar` 路径
+- `JAVA_HOME`：JDK 目录
+- `KS` / `KSPASS`：签名密钥文件路径与口令
 
-You should have received a copy of the GNU Affero General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+### Linux / macOS
+
+```bash
+./build.sh
 ```
+
+可用环境变量：`BT`、`AJ`、`JAVA_HOME`、`ZX`、`KS`、`KSPASS`、`FLAVOR`（当前仅支持 `md3`）。
+
+### 签名密钥
+
+签名密钥不随仓库分发。构建前请将你的 `maimaihelper-ui.keystore` 放到工程根目录，或通过环境变量 `KS`（路径）与 `KSPASS`（口令）指定；否则构建脚本会提示缺少密钥。
+
+### 产物
+
+```
+out/maimaihelper-plus-<VERSION>-md3.apk
+```
+
+`VERSION` 文件格式为 `版本号 versionCode`（当前为 `3.0.2 48`）。
+
+### 离线 OCR 依赖
+
+ML Kit 所需的依赖类、模型与 native 库已打包在仓库中：
+
+- `libs/mlkit-all.jar`
+- `app/assets/mlkit-google-ocr-models/`
+- `app/jniLibs/{arm64-v8a,armeabi-v7a}/`
+
+一般构建无需重新生成。更换 ML Kit 版本时，先准备 AAR 缓存，再运行：
+
+```bash
+python tools/pack_mlkit.py
+```
+
+## 仓库结构
+
+```text
+maimaihelper-android/
+├─ app/
+│  ├─ src/vip/cdms/maimaihelper/   Java 源码（MainActivity、SearchClient、KeepAliveService 等）
+│  ├─ res/                         默认 Material 3 资源
+│  ├─ res-miuix/                   Miuix 资源覆盖层
+│  ├─ res-miuix-embed/             生成的 Miuix 资源（由 gen_miuix_embed.py 生成）
+│  ├─ assets/                      字体与 ML Kit OCR 模型
+│  ├─ jniLibs/                     OCR native 库
+│  └─ AndroidManifest.xml
+├─ libs/                           ZXing、Shizuku、ML Kit 等依赖 jar
+├─ tools/                          pack_mlkit.py、zipadd.py、字体与许可
+├─ build-win.ps1 / build-win.sh
+├─ build.sh
+├─ gen_miuix_embed.py              从 res-miuix 生成可打包的 Miuix 资源
+├─ merge_res.py
+├─ VERSION / CHANNEL
+├─ CHANGELOG-Android.md            完整更新日志
+├─ CHANGELOG.md                    多平台日志索引
+├─ GPL-3.0.txt
+└─ THIRD-PARTY-NOTICES.txt
+```
+
+> `out/`、`*.keystore`、`.tmp*` 已在 `.gitignore` 中排除，不纳入版本管理。
+
+## 说明
+
+- 本仓库目前只上传应用源码，**尚未发布 Release 与 APK**；构建产物请按上面的步骤自行生成。
+- 版本号以根目录 `VERSION` 文件为准；更新内容记录在 [CHANGELOG-Android.md](CHANGELOG-Android.md)。
+- 原生项目：[SomeUtils/MaimaiHelper](https://github.com/SomeUtils/MaimaiHelper)。
+
+## 许可
+
+本程序是 MaimaiHelper 的修改版本，按 **GNU General Public License v3.0** 分发，全文见 [GPL-3.0.txt](GPL-3.0.txt)。原始版权归 MaimaiHelper 原作者所有，界面与功能修改同样以 GPL-3.0 授权。第三方组件许可见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。

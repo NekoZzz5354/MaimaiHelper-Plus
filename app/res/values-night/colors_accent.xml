@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 夜间版：只有容器底色需要按深浅色分开，强调色本身不变。 -->
+<resources>
+    <color name="accent_blue_container">#FF1B2F50</color>
+    <color name="accent_blue_on_container">#FF8FBAFF</color>
+
+    <color name="accent_green_container">#FF123722</color>
+    <color name="accent_green_on_container">#FF7DCB9F</color>
+
+    <color name="accent_orange_container">#FF4C320D</color>
+    <color name="accent_orange_on_container">#FFF7C073</color>
+
+    <color name="accent_red_container">#FF492021</color>
+    <color name="accent_red_on_container">#FFF19A9D</color>
+
+    <color name="accent_teal_container">#FF113838</color>
+    <color name="accent_teal_on_container">#FF7BCCCC</color>
+
+</resources>

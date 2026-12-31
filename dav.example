@@ -1,0 +1,7 @@
+# WebDAV 发布凭据模板 —— 仅 release.sh 使用（build-win.sh 不需要）
+# 用法：把本文件复制为工程根目录的 .dav 并填入真实凭据（.dav 不随迁移包分发）：
+#   cp dav.example .dav && chmod 600 .dav
+# 坚果云：登录后在「账户信息 → 安全选项 → 第三方应用管理」生成应用密码（不是登录密码）。
+DAV_URL='https://dav.jianguoyun.com/dav/MaimaiHelper'
+DAV_USER='your-email@example.com'
+DAV_PASS='your-app-password'

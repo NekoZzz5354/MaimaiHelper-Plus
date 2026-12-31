@@ -1,0 +1,24 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Loading...</title>
+        <script>
+            try {
+                const storedCourses = localStorage.getItem('courses');
+                if (storedCourses && JSON.parse(storedCourses).length > 0) {
+                    window.location.replace('/next_class.html');
+                } else {
+                    window.location.replace('/index.html');
+                }
+            } catch (e) {
+                // 如果数据损坏，也跳转到 index.html
+                window.location.replace('/index.html');
+            }
+        </script>
+    </head>
+    <body>
+        <p>Loading...</p>
+    </body>
+    </html>
+    

@@ -1,0 +1,26 @@
+# 只保留应用自身的类，第三方库按引用收缩
+-keep class vip.cdms.maimaihelper.** { *; }
+-dontwarn com.google.zxing.**
+-dontwarn java.awt.**
+
+# 不混淆，便于排查与堆栈定位
+-dontobfuscate
+
+# 编码器（QRCodeWriter）曾被 R8 的方法合并改写导致运行时取不到，整体保留
+-keep class com.google.zxing.** { *; }
+
+# ML Kit 离线 OCR：运行时通过类名 / 反射装配组件与本地识别模块，整体保留
+-keep class com.google.** { *; }
+-dontwarn com.google.**
+-dontwarn androidx.**
+-dontwarn kotlin.**
+-dontwarn kotlinx.**
+-dontwarn org.**
+-dontwarn sun.misc.**
+-dontwarn libcore.**
+
+# Shizuku：通过 Binder/反射调用，不能裁剪
+-keep class rikka.shizuku.** { *; }
+-dontwarn rikka.shizuku.**
+-keep class moe.shizuku.** { *; }
+-dontwarn moe.shizuku.**

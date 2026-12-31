@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主界面倒计时胶囊：Miuix 需要自己的一份，否则会回落到 MD3 的紫调容器色 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/surface_container_high" />
+    <corners android:radius="999dp" />
+</shape>

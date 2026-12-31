@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  二维码占位图标。
+  说明：整枚图标只用「整块矩形」拼接（三个定位框各 4 条边 + 4 个数据点），
+  不再用 stroke 描边，也不再叠加重复的子路径，
+  避免 56dp 放大后边缘出现多余的抗锯齿像素。
+  网格：3.5 单位模块，定位框 6.5×6.5，环宽 1.7，数据点 2.6。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- 左上定位框 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4,4h6.5v1.7h-6.5z M4,8.8h6.5v1.7h-6.5z M4,5.7h1.7v3.1h-1.7z M8.8,5.7h1.7v3.1h-1.7z" />
+
+    <!-- 右上定位框 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M13.5,4h6.5v1.7h-6.5z M13.5,8.8h6.5v1.7h-6.5z M13.5,5.7h1.7v3.1h-1.7z M18.3,5.7h1.7v3.1h-1.7z" />
+
+    <!-- 左下定位框 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4,13.5h6.5v1.7h-6.5z M4,18.3h6.5v1.7h-6.5z M4,15.2h1.7v3.1h-1.7z M8.8,15.2h1.7v3.1h-1.7z" />
+
+    <!-- 右下数据点（2×2） -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M13.5,13.5h2.6v2.6h-2.6z M17.4,13.5h2.6v2.6h-2.6z M13.5,17.4h2.6v2.6h-2.6z M17.4,17.4h2.6v2.6h-2.6z" />
+</vector>

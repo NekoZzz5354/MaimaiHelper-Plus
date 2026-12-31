@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    主题配色用的自定义属性。
+
+    为什么不用 @color/primary 直接引用：Android 的资源颜色是编译期固定的，
+    运行时无法替换。改成主题属性后，AppTheme.AccentXxx 覆盖这几个属性即可换色，
+    drawable 与布局在 inflate 时按当前主题解析，不需要重建视图。
+-->
+<resources>
+    <!-- 强调色：填充按钮底、输入框聚焦描边、单选框选中、导航点、强调文字 -->
+    <attr name="accentPrimary" format="color" />
+    <!-- 强调色上的前景色：橙这类亮色配深字，其余配白字 -->
+    <attr name="accentOnPrimary" format="color" />
+    <!-- 强调色的容器底色（tonal 按钮、选中底托）：强调色的极浅染色 -->
+    <attr name="accentContainer" format="color" />
+    <!-- 容器底色上的文字色 -->
+    <attr name="accentOnContainer" format="color" />
+    <!-- 按压水波纹：强调色的低透明度版本（约 12%） -->
+    <attr name="accentRipple" format="color" />
+    <!-- 图标按钮的水波纹（约 20%，比列表行更明显） -->
+    <attr name="accentRippleStrong" format="color" />
+</resources>

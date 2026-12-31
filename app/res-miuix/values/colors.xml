@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Miuix / HyperOS 风格：中性底 + 单一强调蓝 -->
+    <color name="primary">#FF3482FF</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="primary_container">#FFE3EDFF</color>
+    <color name="on_primary_container">#FF0A2E66</color>
+
+    <color name="secondary">#FF5A5A5A</color>
+    <color name="on_secondary">#FFFFFFFF</color>
+    <color name="secondary_container">#FFEDEDED</color>
+    <color name="segment_pill">#FFFFFFFF</color>
+    <color name="on_secondary_container">#FF1A1A1A</color>
+
+    <color name="surface">#FFF7F7F7</color>
+    <color name="surface_container_lowest">#FFFFFFFF</color>
+    <color name="surface_container_low">#FFFFFFFF</color>
+    <color name="surface_container">#FFFFFFFF</color>
+    <color name="surface_container_high">#FFF2F2F2</color>
+    <color name="surface_container_highest">#FFEDEDED</color>
+
+    <color name="on_surface">#FF191919</color>
+    <color name="on_surface_variant">#FF6B6B6B</color>
+    <color name="outline">#FFC8C8C8</color>
+    <color name="outline_variant">#FFE6E6E6</color>
+    <color name="error">#FFE5484D</color>
+    <color name="on_error_container">#FF8C1D18</color>
+    <color name="on_surface_disabled">#61191919</color>
+
+    <!-- 桌面小组件：强调蓝细描边 -->
+    <color name="widget_stroke">#1F3482FF</color>
+</resources>

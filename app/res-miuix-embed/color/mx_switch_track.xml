@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Miuix 开关轨道：打开用强调蓝，关闭用浅描边色 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:color="@color/mx_primary" />
+    <item android:color="@color/mx_outline_variant" />
+</selector>
