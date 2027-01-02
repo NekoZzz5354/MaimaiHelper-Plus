@@ -184,6 +184,7 @@ public class MainActivity extends Activity {
     private static final int DETAIL_CONNECTION = 0;
     private static final int DETAIL_QR = 1;
     private static final int DETAIL_LANGUAGE = 2;
+    private static final int DETAIL_ABOUT = 3;
 
     private static final String KEY_QR_SERVICE = "qr_service";
     /** 自定义接口列表（JSON 数组，元素为 {id,name,url}）。 */
@@ -330,6 +331,9 @@ public class MainActivity extends Activity {
     /** 代码同步开关状态时忽略监听，避免死循环。 */
     private boolean shizukuSyncing;
     private View detailLanguage;
+    private View detailAbout;
+    private TextView aboutVersionValue;
+    private TextView aboutPackageValue;
     private LinearLayout languageOptions;
     private TextView itemLanguageDesc;
     private TextView btnTest;
@@ -983,6 +987,8 @@ public class MainActivity extends Activity {
             s.detailWhich = DETAIL_QR;
         } else if (detailLanguage != null && detailLanguage.getVisibility() == View.VISIBLE) {
             s.detailWhich = DETAIL_LANGUAGE;
+        } else if (detailAbout != null && detailAbout.getVisibility() == View.VISIBLE) {
+            s.detailWhich = DETAIL_ABOUT;
         } else {
             s.detailWhich = DETAIL_CONNECTION;
         }
@@ -1210,6 +1216,9 @@ public class MainActivity extends Activity {
         itemQrDesc = findViewById(R.id.item_qr_desc);
         itemLanguageDesc = findViewById(R.id.item_language_desc);
         detailLanguage = findViewById(R.id.detail_language);
+        detailAbout = findViewById(R.id.detail_about);
+        aboutVersionValue = findViewById(R.id.about_version_value);
+        aboutPackageValue = findViewById(R.id.about_package_value);
         setupStatusViews();
         languageOptions = findViewById(R.id.language_options);
         btnTest = findViewById(R.id.btn_test);
@@ -1281,11 +1290,11 @@ public class MainActivity extends Activity {
             toast(R.string.toast_reset);
         });
         footer.setOnClickListener(v -> showLicense());
-        findViewById(R.id.item_connection).setOnClickListener(v -> openDetail(DETAIL_CONNECTION));
         findViewById(R.id.item_qr).setOnClickListener(v -> openDetail(DETAIL_QR));
         findViewById(R.id.btn_back).setOnClickListener(v -> closeDetail(true));
         btnEye.setOnClickListener(v -> toggleTokenVisibility());
         findViewById(R.id.item_language).setOnClickListener(v -> openDetail(DETAIL_LANGUAGE));
+        findViewById(R.id.item_about).setOnClickListener(v -> openDetail(DETAIL_ABOUT));
         findViewById(R.id.item_ui).setOnClickListener(v -> showUiStyleDialog());
         findViewById(R.id.item_update).setOnClickListener(v -> checkForUpdates());
         btnTest.setOnClickListener(v -> runConnectionTest());
@@ -2887,17 +2896,32 @@ public class MainActivity extends Activity {
             title = R.string.detail_qr_title;
         } else if (which == DETAIL_LANGUAGE) {
             title = R.string.detail_language_title;
+        } else if (which == DETAIL_ABOUT) {
+            title = R.string.detail_about_title;
         }
         detailTitle.setText(title);
-        detailConnection.setVisibility(which == DETAIL_CONNECTION ? View.VISIBLE : View.GONE);
+        boolean qrSection = which == DETAIL_QR || which == DETAIL_CONNECTION;
+        detailConnection.setVisibility(qrSection ? View.VISIBLE : View.GONE);
         detailQr.setVisibility(which == DETAIL_QR ? View.VISIBLE : View.GONE);
         detailLanguage.setVisibility(which == DETAIL_LANGUAGE ? View.VISIBLE : View.GONE);
+        detailAbout.setVisibility(which == DETAIL_ABOUT ? View.VISIBLE : View.GONE);
 
         if (which == DETAIL_QR) {
             hideCustomEditor();
             buildQrOptions();
+            inputToken.setText(prefs.getString(KEY_TOKEN, DEFAULT_TOKEN));
+            hideTestResult();
         } else if (which == DETAIL_LANGUAGE) {
             buildLanguageOptions();
+        } else if (which == DETAIL_ABOUT) {
+            if (aboutVersionValue != null) {
+                aboutVersionValue.setText(str(R.string.about_version_value)
+                        .replace("%1$s", versionName())
+                        .replace("%2$d", String.valueOf(currentVersionCode())));
+            }
+            if (aboutPackageValue != null) {
+                aboutPackageValue.setText(getPackageName());
+            }
         } else {
             inputToken.setText(prefs.getString(KEY_TOKEN, DEFAULT_TOKEN));
             hideTestResult();
@@ -4916,7 +4940,7 @@ public class MainActivity extends Activity {
                 .setMessage(R.string.hint_setup_body)
                 .setPositiveButton(R.string.action_open_settings, (d, w) -> {
                     selectTab(TAB_SETTINGS);
-                    openDetail(DETAIL_CONNECTION);
+                    openDetail(DETAIL_QR);
                 })
                 .setNegativeButton(R.string.action_later, null)
                 .create();

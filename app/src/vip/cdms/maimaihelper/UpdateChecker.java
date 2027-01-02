@@ -11,11 +11,11 @@ import java.nio.charset.StandardCharsets;
  * 读取仓库根目录的 VERSION 文件并解析版本信息。
  *
  * <p>文件第一行为「版本号 versionCode」，之后每一行都是该版本的更新摘要，
- * 用于应用内「检查更新」展示。请求始终附带时间戳，避免命中 GitHub raw 缓存。
+ * 用于应用内「检查更新」展示。请求通过 jsDelivr 加速并始终附带时间戳，避免命中 CDN 缓存。
  */
 final class UpdateChecker {
     static final String VERSION_URL =
-            "https://raw.githubusercontent.com/NekoZzz5354/MaimaiHelper-Plus/main/VERSION";
+            "https://cdn.jsdelivr.net/gh/NekoZzz5354/MaimaiHelper-Plus@main/VERSION";
     static final String REPO_URL = "https://github.com/NekoZzz5354/MaimaiHelper-Plus";
 
     private UpdateChecker() {

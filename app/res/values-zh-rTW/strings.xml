@@ -7,12 +7,12 @@
     <string name="headline_settings">設定</string>
     <string name="item_connection">QR Code 設定</string>
     <string name="item_connection_desc">伺服器、定時取得與有效期</string>
-    <string name="item_qr">QR Code 解析</string>
+    <string name="item_qr">QR Code</string>
     <string name="item_qr_desc_unset">選擇辨識服務並可測速</string>
     <string name="item_language">語言</string>
     <string name="item_language_desc">繁體中文</string>
     <string name="detail_connection_title">QR Code 設定</string>
-    <string name="detail_qr_title">QR Code 解析</string>
+    <string name="detail_qr_title">QR Code</string>
     <string name="detail_language_title">語言</string>
     <string name="action_back">返回</string>
     <string name="token_show">顯示權杖</string>
@@ -302,4 +302,22 @@
     <string name="update_dialog_body">目前版本：%1$s（%2$d）\n最新版本：%3$s（%4$d）\n\n更新說明：\n%5$s</string>
     <string name="update_no_notes">該版本未提供更新說明</string>
     <string name="update_open_repo">前往倉庫</string>
+
+    <string name="item_about">關於</string>
+    <string name="item_about_desc">應用資訊與檢查更新</string>
+    <string name="item_about_desc_no_version">版本資訊 · 開源授權</string>
+    <string name="detail_about_title">關於</string>
+    <string name="detail_about_title_fmt">關於 MaimaiHelper Plus</string>
+    <string name="about_desc">MaimaiHelper Plus 是 MaimaiHelper（vip.cdms.maimaihelper）的社群修改版，遵循 GPL-3.0 開源授權。</string>
+    <string name="about_version_label">版本</string>
+    <string name="about_version_value">%1$s（%2$d）</string>
+    <string name="about_package_label">套件名稱</string>
+    <string name="about_license_label">開源授權</string>
+    <string name="about_license_value">GNU General Public License v3.0</string>
+    <string name="label_support">支援與資訊</string>
+    <string name="label_more">更多</string>
+
+    <string name="about_app_label">應用</string>
+
+    <string name="about_app_value">MaimaiHelper Plus</string>
 </resources>

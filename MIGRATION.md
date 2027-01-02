@@ -3,7 +3,7 @@
 | 项目 | 值 |
 | --- | --- |
 | 工程 | MaimaiHelper Plus（`vip.cdms.maimaihelper`），Material 3 + Miuix 单包 |
-| 版本 | **3.0.2**（versionCode **48**） |
+| 版本 | **3.0.1**（versionCode **49**） |
 | 打包日期 | 2026-12-26 |
 | 来源 | 原工作区 `01-workspace/maimaihelper-project/` 的完整独立快照 |
 | 许可 | GPL-3.0（衍生作品，必须随包附带源码与许可声明） |
@@ -50,7 +50,7 @@
 | `merge_res.py` | 合并基础资源与覆盖层到 `out/md3/res-merged/` |
 | `gen_icon.py` | 重新生成应用图标（需 Pillow，非构建必需，改图标时才用） |
 | `proguard.txt` | R8 收缩配置（只保留应用自身类，裁掉未用到的解码器） |
-| `VERSION` | 版本号：首行 `3.0.0 48`（versionName versionCode，空格分隔），其余行为更新摘要 |
+| `VERSION` | 版本号：首行 `3.0.1 49`（versionName versionCode，空格分隔），其余行为更新摘要 |
 | `CHANNEL` | 预发布后缀，当前为空（正式版）；写 `BETA1` 等则拼到版本名后 |
 | `maimaihelper-ui.keystore` | **签名密钥**（md3 包使用，口令 `maimaihelper`） |
 | `maimaihelper-miuix.keystore` | 旧 Miuix 独立分支密钥（2.2.2 起停用，仅历史保留） |
@@ -178,7 +178,7 @@ source ~/.maimaihelper-android/env.sh    # 路径以脚本末尾打印的「环�
 
 ```bash
 "$BT/aapt2.exe" dump badging out/maimaihelper-plus-3.0.2-md3.apk | head -1
-# 期望：package: name='vip.cdms.maimaihelper' versionCode='48' versionName='3.0.2' ...
+# 期望：package: name='vip.cdms.maimaihelper' versionCode='49' versionName='3.0.1' ...
 
 "$JAVA_HOME/bin/java.exe" -jar "$(cygpath -m "$BT/lib/apksigner.jar")" verify out/maimaihelper-plus-3.0.2-md3.apk
 adb install -r out/maimaihelper-plus-3.0.2-md3.apk        # 手机上已有同密钥旧版时应显示「更新」
@@ -216,7 +216,7 @@ BT=/opt/tools/bt/android-14 AJ=/opt/tools/plat/android-34-ext12/android.jar ./bu
 
 ## 六、版本号与发版
 
-- `VERSION` 格式 `<versionName> <versionCode>`，当前 `3.0.2 48`。手动升版：改 versionName 同时 **versionCode 必须 +1**。
+- `VERSION` 格式 `<versionName> <versionCode>`，当前 `3.0.1 49`。手动升版：改 versionName 同时 **versionCode 必须 +1**。
 - `CHANNEL` 当前是空行（正式版）。写 `BETA1` 之类会得到 `3.0.3-BETA1` 后缀的产物。
 - 发版脚本（需要凭据，迁移机可选）：
 

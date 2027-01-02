@@ -2,7 +2,7 @@
 
 MaimaiHelper 安卓客户端的社区修改版：在保留原有二维码获取与解析逻辑的基础上，用 Material 3 / Miuix 重做了界面，并加入了服务器状态、查歌与离线识曲、后台保活等能力。
 
-> 当前版本：**3.0.0**（versionCode **48**），单包 APK，内置 Material 3 / Miuix 两套界面，可在应用内切换。
+> 当前版本：**3.0.1**（versionCode **49**），单包 APK，内置 Material 3 / Miuix 两套界面，可在应用内切换。
 
 ## 功能
 
@@ -61,7 +61,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-win.ps1
 out/maimaihelper-plus-<VERSION>-md3.apk
 ```
 
-`VERSION` 文件第一行为 `版本号 versionCode`（当前为 `3.0.0 48`），之后每行是更新摘要；应用内「检查更新」会读取该文件并展示更新内容。
+`VERSION` 文件第一行为 `版本号 versionCode`（当前为 `3.0.1 49`），之后每行是更新摘要；应用内「检查更新」会读取该文件并展示更新内容。
 
 ### 离线 OCR 依赖
 
